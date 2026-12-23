@@ -29,7 +29,7 @@ async function build(req: Request, ctx: Ctx, photo?: string) {
     const name = `ivyhuts-linkedin-${s.date}-${safeName(s.article.title)}${s.article.demo ? "-DEMO" : ""}.png`;
     return new NextResponse(new Uint8Array(png), { headers: { "content-type": "image/png", "content-disposition": `${url.searchParams.has("download") || photo ? "attachment" : "inline"}; filename="${name}"`, "cache-control": "no-store", "x-content-type-options": "nosniff" } });
   } catch (e) {
-    return e instanceof NoBrowserError ? NextResponse.json({ error: e.message }, { status: 501 }) : NextResponse.json({ error: "The post image could not be built." }, { status: 500 });
+    return e instanceof NoBrowserError ? NextResponse.json({ error: e.message }, { status: 501 }) : (console.error("post image failed", e), NextResponse.json({ error: "The post image could not be built.", detail: String((e as Error)?.message ?? e).slice(0, 600) }, { status: 500 }));
   }
 }
 
