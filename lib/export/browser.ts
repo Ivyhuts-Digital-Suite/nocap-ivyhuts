@@ -24,7 +24,7 @@ async function withPage<T>(html: string, width: number, fn: (page: import("puppe
   return serial(async () => {
     let executablePath = exe, args = ["--disable-gpu"];
     if (exe === "@sparticuz/chromium") { const { default: chromium } = await import("@sparticuz/chromium"); executablePath = await chromium.executablePath(); args = chromium.args; }
-    const browser = await puppeteer.launch({ executablePath, headless: true, args });
+    const browser = await puppeteer.launch({ executablePath, headless: exe === "@sparticuz/chromium" ? "shell" : true, args });
     try {
       const page = await browser.newPage();
       await page.setJavaScriptEnabled(false);
