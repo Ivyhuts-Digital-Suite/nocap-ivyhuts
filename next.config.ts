@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   serverExternalPackages: ["@libsql/client", "libsql", "puppeteer-core"],
-  outputFileTracingIncludes: { "/api/posts/*": ["./assets/post-photos/*"] },
+  outputFileTracingIncludes: { "/api/posts/*": ["./assets/post-photos/*"], "/*": ["./drizzle/**/*"] },
   reactStrictMode: true,
   poweredByHeader: false,
   async headers() {
