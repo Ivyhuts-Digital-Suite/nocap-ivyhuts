@@ -1,0 +1,57 @@
+:root {
+  --serif-display: var(--font-display), "Playfair Display", Georgia, serif;
+  --serif: var(--font-body), "Source Serif 4", Georgia, serif;
+  --label: var(--serif);
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --s-0: 2px; --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+
+  --t-label: 11.5px; --t-meta: 12px; --t-body: 18px; --t-news: 15.5px;
+  --t-dek: 19px; --t-h4: 20px; --t-h3: 26px;
+  --t-h2: clamp(28px, 3vw, 40px);
+  --t-h1: clamp(38px, 5.4vw, 80px);
+  --t-lead: clamp(40px, 5.1vw, 84px);
+  --t-masthead: clamp(72px, 14vw, 200px);
+
+  --page-width: 1320px;
+  --page-pad: clamp(18px, 4vw, 64px);
+  --column-gap: clamp(16px, 1.7vw, 26px);
+  --bar-h: 42px; --nav-h: 40px;
+
+  --ease-paper: cubic-bezier(0.22, 0.61, 0.24, 1);
+  --ease-ink: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms; --dur-med: 280ms;
+
+  --reader-scale: 1; --reader-font: var(--serif); --reader-measure: 38rem;
+}
+
+/* LIGHT only: cream stock, black ink */
+:root {
+  color-scheme: light;
+  --desk: #d9cfbf; --desk-deep: #c7bba7;
+  --paper: #f6f0e4; --paper-secondary: #eee6d6; --paper-warm: #f9f4ea; --paper-back: #ebe3d2;
+  --ink: #17130f; --ink-secondary: #463c33; --ink-muted: #7e7264;
+  --rule: #cdbfa8; --rule-strong: #17130f;
+  --accent: #5E3A6B; --accent-navy: #2c3440; --accent-green: #3f4a2c;
+  --accent-gold: #C8960C; --accent-rose: #B05E72; --accent-deep: #3A2442;
+  --accent-soft: rgba(94, 58, 107, 0.07);
+  --highlight: rgba(200, 150, 12, 0.32); --focus: #5E3A6B;
+  --grain-opacity: 0.75; --grain-blend: multiply;
+  --img-filter: sepia(0.18) contrast(0.96); --img-ink: #2a221b;
+  --shadow-sheet: 0 0 0 1px rgba(60,40,20,.05), 0 1px 1px rgba(60,40,20,.08), 0 3px 3px -2px rgba(60,40,20,.1), 14px 22px 40px -22px rgba(55,35,15,.45);
+  --shadow-lift: 0 1px 2px rgba(60,40,20,.08), 0 10px 22px -12px rgba(60,40,20,.3);
+  --overlay: rgba(217,207,191,.9); --turn-shade: 40, 24, 10;
+}
+
+/* Reader preferences, set before paint by the boot script */
+:root[data-text="1"] { --reader-scale: .88; }
+:root[data-text="2"] { --reader-scale: 1; }
+:root[data-text="3"] { --reader-scale: 1.1; }
+:root[data-text="4"] { --reader-scale: 1.22; }
+:root[data-text="5"] { --reader-scale: 1.36; }
+:root[data-font="plex"] { --reader-font: "IBM Plex Serif", Georgia, serif; }
+:root[data-font="inter"] { --reader-font: Inter, system-ui, sans-serif; }
+:root[data-width="narrow"] { --reader-measure: 32rem; }
+:root[data-width="standard"] { --reader-measure: 38rem; }
+:root[data-width="wide"] { --reader-measure: 46rem; }

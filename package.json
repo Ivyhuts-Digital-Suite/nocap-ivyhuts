@@ -1,0 +1,45 @@
+{
+  "name": "ivyhuts-daily",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "user:add": "tsx --conditions=react-server scripts/user.ts",
+    "db:generate": "drizzle-kit generate",
+    "pretest": "node -e \"const f=require('fs');for(const d of ['.vite','.vite-temp','.vitest-cache','node_modules/.vite','node_modules/.vite-temp','node_modules/.vitest-cache'])f.rmSync(d,{recursive:true,force:true})\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@libsql/client": "^0.18.0",
+    "bcryptjs": "^3.0.3",
+    "docx": "^9.16.2",
+    "drizzle-orm": "^0.45.4",
+    "framer-motion": "^15.0.2",
+    "jszip": "^3.10.2",
+    "next": "^16.5.1",
+    "puppeteer-core": "^26.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}
