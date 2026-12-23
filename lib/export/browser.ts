@@ -9,6 +9,7 @@ const CANDIDATES = [
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
 ];
 export function findBrowser(env = process.env): string | null {
+  if (env.VERCEL) return "@sparticuz/chromium";
   if (env.CHROMIUM_PATH && fs.existsSync(env.CHROMIUM_PATH)) return env.CHROMIUM_PATH;
   return CANDIDATES.find((p) => fs.existsSync(p)) ?? null;
 }
@@ -21,7 +22,9 @@ function serial<T>(fn: () => Promise<T>): Promise<T> { const r = chain.then(fn, 
 async function withPage<T>(html: string, width: number, fn: (page: import("puppeteer-core").Page) => Promise<T>): Promise<T> {
   const exe = findBrowser(); if (!exe) throw new NoBrowserError();
   return serial(async () => {
-    const browser = await puppeteer.launch({ executablePath: exe, headless: true, args: ["--disable-gpu"] });
+    let executablePath = exe, args = ["--disable-gpu"];
+    if (exe === "@sparticuz/chromium") { const { default: chromium } = await import("@sparticuz/chromium"); executablePath = await chromium.executablePath(); args = chromium.args; }
+    const browser = await puppeteer.launch({ executablePath, headless: true, args });
     try {
       const page = await browser.newPage();
       await page.setJavaScriptEnabled(false);
