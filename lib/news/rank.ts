@@ -8,7 +8,7 @@ export function rankScore(a: Article, now = new Date()): number {
   const recency = Math.exp(-ageHours(a.publishedAt, now) / 36);
   const sourcing = Math.min(a.corroborating, 5) / 5;
   const depth = Math.min(a.readingTime, 10) / 10;
-  return weight * 0.45 + recency * 0.3 + sourcing * 0.15 + depth * 0.1;
+  return weight * 0.35 + recency * 0.45 + sourcing * 0.1 + depth * 0.1;
 }
 export function rank(items: Article[], now = new Date()): Article[] {
   return [...items].sort((a, b) => rankScore(b, now) - rankScore(a, now));

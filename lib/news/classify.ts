@@ -8,7 +8,7 @@ const PILLAR_WORDS: Record<Exclude<Pillar, "company">, RegExp> = {
   lifestyle: /\b(budget(ing)?|cost of living|moving out|freshers?|first[- ]year|settling in|student life|student loans?)\b/i,
 };
 // "visa" and "property" alone let unrelated stories through, so they need a student or market context.
-export const RELEVANT = /\b(students?|housing|rents?|renters?|tenants?|landlords?|accommodation|property (market|prices?)|real estate|student visas?|universit(y|ies)|campus|lettings?)\b/i;
+export const RELEVANT = /\b(students?|housing|(net |im)?migration|housebuild\w*|housebuilders?|mortgages?|rents?|renters?|tenants?|landlords?|accommodation|property (market|prices?)|real estate|student visas?|universit(y|ies)|campus|lettings?)\b/i;
 
 const MARKET_WORDS: [Market, RegExp][] = [
   ["SG", /\bSingapore\b/i], ["MY", /\bMalaysia(n)?\b|\bKuala Lumpur\b/i], ["BN", /\bBrunei\b/i],
