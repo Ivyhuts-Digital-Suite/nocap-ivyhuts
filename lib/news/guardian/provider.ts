@@ -81,7 +81,14 @@ export class GuardianProvider implements NewsProvider {
     }
     if (errors.length) notes.push(`${errors.length} of ${plan.length * 2} query calls failed; the edition was built from the rest. ${[...new Set(errors)][0]}`);
     notes.push(`Guardian requests used today: ${this.client.quota.used} of ${this.client.quota.budget}.`);
-    return buildEdition({ date: d, articles: f.keep, now: this.now, demo: false, timezone: tz, priorTitles: this.opts.priorTitles, rejected: f.rejected, notes });
+    const build = (prior?: string[]) => buildEdition({ date: d, articles: f.keep, now: this.now, demo: false, timezone: tz, priorTitles: prior, rejected: f.rejected, notes });
+    let built = build(this.opts.priorTitles);
+    // Every story was already printed in the last 7 days. An empty front page helps nobody, so print the most recent ones again and say so.
+    if (!Object.keys(built.articles).length && f.keep.length && this.opts.priorTitles?.length) {
+      notes.push("No new stories since the last edition, so recent stories from the past days are shown again. Check the publication dates.");
+      built = build(undefined);
+    }
+    return built;
   }
 
   async getTopStories(limit = 10) { const e = await this.getEdition(); return Object.values(e.articles).slice(0, limit); }
